@@ -1,0 +1,45 @@
+﻿LOLLOGPX PER ANDROID 1.0 - by Lollo (R)2026
+
+LolloGpx (versione alpha.27) con registrazione GPS anche a schermo spento.
+
+1. COMPILARE SU GITHUB
+   - Crea un repository NUOVO, per esempio LolloGpx-android.
+     NON usare il repository LolloGpx: Pubblica cancellerebbe il sito.
+   - Con Pubblica scegli il repository nuovo, carica questo ZIP,
+     tocca Analizza e poi Pubblica.
+   - Su GitHub apri Actions, aspetta il segno verde sull'ultima
+     esecuzione "Compila APK", poi in basso scarica LolloGpx-apk.
+   - Estrai lo ZIP scaricato e apri il file .apk sul telefono
+     (consenti "Installa app sconosciute").
+   - Se la compilazione non parte da sola: Actions, Compila APK,
+     Run workflow.
+
+2. PORTARE LE TRACCE
+   - Nella LolloGpx vecchia: Libreria, Backup JSON completo.
+   - Nell'app nuova: Libreria, Ripristina backup, scegli il file
+     in Download.
+   - Non togliere l'app vecchia finche' non hai controllato.
+
+3. PRIMA REGISTRAZIONE
+   - Consenti posizione PRECISA e notifiche.
+   - Accetta di non limitare la batteria.
+   - Su Xiaomi: tieni premuta l'icona, Informazioni app,
+     Risparmio batteria, Nessuna restrizione.
+   - Fai una prova breve: REC, spegni lo schermo, cammina
+     qualche minuto, riaccendi e controlla la linea.
+
+4. GLI AGGIORNAMENTI (IMPORTANTE)
+   Senza una chiave fissa GitHub firma ogni APK in modo diverso:
+   per installare il nuovo dovresti disinstallare il vecchio,
+   PERDENDO LA LIBRERIA. Per evitarlo, prima di caricare le tue
+   tracce aggiungi la chiave:
+   - crea una chiave in Android Studio: Build, Generate Signed
+     App Bundle or APK, APK, Create new. Usa la stessa password
+     per file e chiave. Conserva una copia di file e password.
+   - in PowerShell trasformala in testo (cambia il percorso):
+     [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\percorso\chiave.jks")) | Set-Clipboard
+   - su GitHub: Settings, Secrets and variables, Actions,
+     New repository secret. Crea KEYSTORE_BASE64 (incolla),
+     KEYSTORE_PASSWORD e KEY_ALIAS.
+   - rilancia la compilazione. Non caricare mai la chiave
+     dentro il repository.

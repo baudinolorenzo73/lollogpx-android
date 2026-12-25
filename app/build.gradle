@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+// Firma fissa: keystore.properties nella cartella del progetto (MAI pubblicarlo)
+def firma = new Properties()
+def fileFirma = rootProject.file('keystore.properties')
+if (fileFirma.exists()) { fileFirma.withInputStream { firma.load(it) } }
+
+android {
+    namespace 'it.lollo.lollogpx'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.lollo.lollogpx'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (fileFirma.exists()) {
+            rilascio {
+                storeFile file(firma['storeFile'])
+                storePassword firma['storePassword']
+                keyAlias firma['keyAlias']
+                keyPassword firma['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (fileFirma.exists()) signingConfig signingConfigs.rilascio
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
